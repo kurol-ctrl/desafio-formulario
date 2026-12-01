@@ -102,13 +102,31 @@ form h2 {
     box-shadow: 0 0 0 3px rgba(81, 69, 205, 0.10);
 }
 
-/* MENSAGENS DE ERRO */
+/* MENSAGEM DE ERRO */
+.campo a {
+    bottom: -8px;
+    left: 0%;
+    visibility: hidden;
+    font-size: 14px;;
+}
+
+.campo.error input {
+    border-color: red;
+}
+
+.campo.error a {
+    color: red;
+    visibility: visible;
+}
+
+/* MENSAGENS DE ERRO 
 .erro {
     color: #d93025;
     font-size: 12px;
     margin-top: 5px;
     min-height: 14px;
 }
+*/
 
 /* TERMOS E CONDIÇÕES */
 .termos {
