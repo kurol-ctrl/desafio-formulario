@@ -9,120 +9,120 @@ const telefone = document.getElementById("telefone");
 
 //CHAMANDO EVENTOS
 form.addEventListener("submit", (event) => {
- event.preventDefault();
+    event.preventDefault();
 
- checkInputUsename();
- checkInputNascimento();
- checkInputCPF();
- checkInputSexo();
- checkInputEmail();
- checkInputTelefone();
+    checkInputUsename();
+    checkInputNascimento();
+    checkInputCPF();
+    checkInputSexo();
+    checkInputEmail();
+    checkInputTelefone();
 })
 
 //VALIDAÇÃO DO NOME
 function checkInputUsename() {
- const nomeValue = nome.value;
- if(nomeValue === "") {
- errorInput(nome, "Insira um nome válido")
- }
+    const nomeValue = nome.value;
+    if(nomeValue === "") {
+        errorInput(nome, "Insira um nome válido")
+    }
 
- else{
- const formItem = nome.parentElement;
- formItem.className = "campo" 
- }
+    else{
+        const formItem = nome.parentElement;
+        formItem.className = "campo" 
+    }
 
 }
 
 
 //VALIDAÇÃO DA DATA DE NASCIMENTO
 function checkInputNascimento() {
- const nascimentoValue = nascimento.value;
- if(nascimentoValue === "") {
- errorInput(nascimento, "Selecione uma data válida")
- }
+    const nascimentoValue = nascimento.value;
+    if(nascimentoValue === "") {
+        errorInput(nascimento, "Selecione uma data válida")
+    }
 
- else{
- const formItem = nascimento.parentElement;
- formItem.className = "campo" 
- }
+    else{
+        const formItem = nascimento.parentElement;
+        formItem.className = "campo" 
+    }
 }
 
 
 //VALIDAÇÃO DO CPF
 function checkInputCPF(){
- const cpfValue = cpf.value;
+    const cpfValue = cpf.value;
 
- if(cpfValue === "") {
- errorInput(cpf, "Insira um CPF válido")
- }
+    if(cpfValue === "") {
+        errorInput(cpf, "Insira um CPF válido")
+    }
 
- else if (cpfValue.length < 11) {
- errorInput(cpf, "O CPF deve ter obrigatoriamente 11 números") 
- }
+    else if (cpfValue.length < 11) {
+        errorInput(cpf, "O CPF deve ter obrigatoriamente 11 números")    
+    }
 
- else{
- const formItem = cpf.parentElement;
- formItem.className = "campo" 
- }
+    else{
+        const formItem = cpf.parentElement;
+        formItem.className = "campo" 
+    }
 
 }
 
 
 //VALIDAÇÃO DO SEXO
 function checkInputSexo() {
- const sexoValue = sexo.value;
- if(sexoValue === "") {
- errorInput(sexo, "Selecione um sexo válido")
- }
+    const sexoValue = sexo.value;
+    if(sexoValue === "") {
+        errorInput(sexo, "Selecione um sexo válido")
+    }
 
- else{
- const formItem = sexo.parentElement;
- formItem.className = "campo" 
- } 
+    else{
+        const formItem = sexo.parentElement;
+        formItem.className = "campo" 
+    }    
 }
 
 
 //VALIDAÇÃO DO EMAIL
 function checkInputEmail(){
- const emailValue = email.value;
+    const emailValue = email.value;
 
- if(emailValue === "") {
- errorInput(email, "Insira um email válido")
- }
+    if(emailValue === "") {
+        errorInput(email, "Insira um email válido")
+    }
 
- else{
- const formItem = email.parentElement;
- formItem.className = "campo" 
- }
+    else{
+        const formItem = email.parentElement;
+        formItem.className = "campo" 
+    }
 }
 
 
 //VALIDAÇÃO DO NÚMERO DE TELEFONE
 function checkInputTelefone() {
- const telefoneValue = telefone.value;
+    const telefoneValue = telefone.value.replace(/[\s()-]/g, "");
 
- if(telefoneValue === "") {
- errorInput(telefone, "Insira um número de telefone válido")
- }
+    if(telefoneValue === "") {
+        errorInput(telefone, "Insira um número de telefone válido")
+    }
 
- else if (telefoneValue.length < 11) {
- errorInput(telefone, "O número de telefone deve ter obrigatoriamente 11 números") 
- }
+    else if (!/^\d{10,11}$/.test(telefoneValue)) {
+        errorInput(telefone, "O número de telefone deve ter obrigatoriamente 11 números")    
+    }
 
- else{
- const formItem = telefone.parentElement;
- formItem.className = "campo" 
- } 
+    else{
+        const formItem = telefone.parentElement;
+        formItem.className = "campo" 
+    }    
 }
 
 
 //MENSAGEM DE ERRO
 function errorInput(input, message) {
- const formItem = input.parentElement;
- const textMessage = formItem.querySelector("a");
+    const formItem = input.parentElement;
+    const textMessage = formItem.querySelector("a");
 
- textMessage.innerText = message
+    textMessage.innerText = message
 
- formItem.className = "campo error"
+    formItem.className = "campo error"
 
 }
