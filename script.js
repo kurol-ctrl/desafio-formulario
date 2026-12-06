@@ -147,16 +147,16 @@ function checkInputSexo() {
 
 
 //VALIDAÇÃO DO EMAIL
-function checkInputEmail(){
-    const emailValue = email.value;
+function checkInputEmail() {
+    const emailValue = email.value.trim();
 
-    if(emailValue === "") {
-        errorInput(email, "Insira um email válido")
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+        errorInput(email, "Insira um e-mail válido");
     }
 
-    else{
+    else {
         const formItem = email.parentElement;
-        formItem.className = "campo" 
+        formItem.className = "campo";
     }
 }
 
