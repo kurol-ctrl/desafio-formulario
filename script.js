@@ -49,22 +49,58 @@ function checkInputNascimento() {
 
 
 //VALIDAÇÃO DO CPF
-function checkInputCPF(){
-    const cpfValue = cpf.value;
+function checkInputCPF() {
+    const cpfValue = cpf.value.replace(/\D/g, "");
 
-    if(cpfValue === "") {
-        errorInput(cpf, "Insira um CPF válido")
+    if (cpfValue.length !== 11) {
+        errorInput(cpf, "O CPF deve ter 11 números");
+        return false;
     }
 
-    else if (cpfValue.length < 11) {
-        errorInput(cpf, "O CPF deve ter obrigatoriamente 11 números")    
+    if (/^(\d)\1{10}$/.test(cpfValue)) {
+        errorInput(cpf, "Insira um CPF válido");
+        return false;
     }
 
-    else{
-        const formItem = cpf.parentElement;
-        formItem.className = "campo" 
+    let soma = 0;
+    let resto;
+
+    for (let i = 0; i < 9; i++) {
+        soma += Number(cpfValue[i]) * (10 - i);
     }
 
+    resto = (soma * 10) % 11;
+
+    if (resto === 10) {
+        resto = 0;
+    }
+
+    if (resto !== Number(cpfValue[9])) {
+        errorInput(cpf, "CPF inválido");
+        return false;
+    }
+
+    soma = 0;
+
+    for (let i = 0; i < 10; i++) {
+        soma += Number(cpfValue[i]) * (11 - i);
+    }
+
+    resto = (soma * 10) % 11;
+
+    if (resto === 10) {
+        resto = 0;
+    }
+
+    if (resto !== Number(cpfValue[10])) {
+        errorInput(cpf, "CPF inválido");
+        return false;
+    }
+
+    const formItem = cpf.parentElement;
+    formItem.className = "campo";
+
+    return true;
 }
 
 
