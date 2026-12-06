@@ -37,13 +37,41 @@ function checkInputUsename() {
 //VALIDAÇÃO DA DATA DE NASCIMENTO
 function checkInputNascimento() {
     const nascimentoValue = nascimento.value;
-    if(nascimentoValue === "") {
-        errorInput(nascimento, "Selecione uma data válida")
+
+    if (nascimentoValue === "") {
+        errorInput(nascimento, "Selecione uma data válida");
     }
 
-    else{
-        const formItem = nascimento.parentElement;
-        formItem.className = "campo" 
+    else {
+        const partes = nascimentoValue.split("-");
+
+        const ano = Number(partes[0]);
+        const mes = Number(partes[1]);
+        const dia = Number(partes[2]);
+
+        const data = new Date(ano, mes - 1, dia);
+
+        if (
+            data.getFullYear() !== ano ||
+            data.getMonth() !== mes - 1 ||
+            data.getDate() !== dia
+        ) {
+            errorInput(nascimento, "Essa data não existe");
+        }
+
+        else {
+            const hoje = new Date();
+            hoje.setHours(0, 0, 0, 0);
+
+            if (data > hoje) {
+                errorInput(nascimento, "A data não pode ser futura");
+            }
+
+            else {
+                const formItem = nascimento.parentElement;
+                formItem.className = "campo";
+            }
+        }
     }
 }
 
